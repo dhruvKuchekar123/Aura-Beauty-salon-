@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Gallery: React.FC = () => {
-  const [filter, setFilter] = useState('All');
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   const filters = ['All', 'Hair', 'Bridal', 'Spa', 'Nails', 'Interior'];
@@ -30,7 +29,6 @@ const Gallery: React.FC = () => {
     { id: 20, src: '/images/Salon Hero Banner.png', category: 'Interior', aspect: 'aspect-square' }
   ];
 
-  const filteredImages = filter === 'All' ? images : images.filter(img => img.category === filter);
 
   return (
     <div className="bg-[#FAF7F0] min-h-screen pt-24 pb-20">
