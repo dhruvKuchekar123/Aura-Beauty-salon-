@@ -1,0 +1,101 @@
+version: "2"
+type: frontend
+tech_stack:
+  - typescript
+  - react
+  - tailwindcss
+  - vite
+  - framer-motion
+  - react-router-dom
+  - react-hook-form
+  - zod
+routes:
+  - path: /
+    file: src/pages/Home.tsx
+    auth_required: false
+    description: Landing page featuring hero, services preview, about preview, and testimonials
+  - path: /services
+    file: src/pages/Services.tsx
+    auth_required: false
+    description: Comprehensive list of services with category filtering
+  - path: /about
+    file: src/pages/About.tsx
+    auth_required: false
+    description: Salon heritage, mission, vision, and artisan team
+  - path: /gallery
+    file: src/pages/Gallery.tsx
+    auth_required: false
+    description: Visual portfolio of salon work with lightbox capability
+  - path: /booking
+    file: src/pages/Booking.tsx
+    auth_required: false
+    description: Form to request a reservation for a service
+  - path: /contact
+    file: src/pages/Contact.tsx
+    auth_required: false
+    description: Contact information, business hours, and inquiry form
+features:
+  - name: Navigation
+    description: Responsive top navigation bar and footer
+    files:
+      - src/components/Navbar.tsx
+      - src/components/Footer.tsx
+      - src/layouts/MainLayout.tsx
+    entry_route: /
+    user_interactions:
+      - Click navigation links to traverse pages
+      - Open mobile hamburger menu on small screens
+      - Click Floating WhatsApp button
+    auth_required: false
+  - name: Service Viewing
+    description: Browse available services by category
+    files:
+      - src/pages/Services.tsx
+    entry_route: /services
+    user_interactions:
+      - Click category buttons to filter services
+      - Click "Book Now" on a specific service card to go to booking page
+    auth_required: false
+  - name: Gallery Lightbox
+    description: View portfolio images in a fullscreen lightbox
+    files:
+      - src/pages/Gallery.tsx
+    entry_route: /gallery
+    user_interactions:
+      - Click an image to open lightbox
+      - Click close button or background to exit lightbox
+    auth_required: false
+  - name: Request Reservation
+    description: Fill out and submit the booking form
+    files:
+      - src/pages/Booking.tsx
+    entry_route: /booking
+    user_interactions:
+      - Fill Name input field
+      - Fill Phone input field
+      - Fill Email input field
+      - Select Service from dropdown
+      - Select Stylist from dropdown
+      - Select Date and Time
+      - Click "Request Reservation" button
+      - See success message upon submission
+    api_calls: []
+    auth_required: false
+  - name: Send Inquiry
+    description: Fill out and submit the contact form
+    files:
+      - src/pages/Contact.tsx
+    entry_route: /contact
+    user_interactions:
+      - Fill Full Name input field
+      - Fill Email Address input field
+      - Fill Subject input field
+      - Fill Message textarea
+      - Click "Send Message" button
+      - See success message upon submission
+    api_calls: []
+    auth_required: false
+known_limitations:
+  - issue: Booking and Contact forms are UI only
+    location: src/pages/Booking.tsx, src/pages/Contact.tsx
+    impact: Submissions simulate an API call with a timeout but do not persist to a backend database

@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body-md min-h-screen selection:bg-primary-container selection:text-primary;
+  }
+}
+
+@layer components {
+  .glass-panel {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(201, 162, 39, 0.15); /* Gold primary color with opacity */
+  }
+  .dotted-leader {
+      display: flex;
+      align-items: baseline;
+  }
+  .dotted-leader::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px dotted #C9A227;
+      margin: 0 8px;
+      opacity: 0.3;
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #EADBC8;
+      border-radius: 10px;
+  }
+}

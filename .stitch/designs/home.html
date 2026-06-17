@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Beauty Salon | Transform Your Beauty</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e4e2e1",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#debfc2",
+                    "primary-container": "#fadadd",
+                    "on-surface-variant": "#4f4445",
+                    "on-tertiary-fixed-variant": "#404943",
+                    "background": "#fcf9f8",
+                    "error-container": "#ffdad6",
+                    "secondary": "#735c00",
+                    "tertiary-fixed": "#dce5dd",
+                    "outline": "#807475",
+                    "on-tertiary-container": "#5d6660",
+                    "inverse-surface": "#303030",
+                    "surface-tint": "#70585b",
+                    "inverse-primary": "#debfc2",
+                    "inverse-on-surface": "#f3f0f0",
+                    "secondary-fixed": "#ffe088",
+                    "surface-container": "#f0eded",
+                    "on-primary-fixed": "#281719",
+                    "primary-fixed": "#fbdbde",
+                    "on-secondary-fixed": "#241a00",
+                    "on-secondary-container": "#745c00",
+                    "surface-bright": "#fcf9f8",
+                    "on-primary-fixed-variant": "#574144",
+                    "tertiary-fixed-dim": "#c0c9c1",
+                    "primary": "#70585b",
+                    "surface-container-high": "#eae7e7",
+                    "on-surface": "#1b1c1c",
+                    "surface-variant": "#e4e2e1",
+                    "surface": "#fcf9f8",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#151d19",
+                    "tertiary-container": "#dbe4dc",
+                    "surface-container-low": "#f6f3f2",
+                    "tertiary": "#58605a",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#d2c3c4",
+                    "on-background": "#1b1c1c",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#765e61",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#fed65b",
+                    "secondary-fixed-dim": "#e9c349",
+                    "on-secondary-fixed-variant": "#574500",
+                    "surface-dim": "#dcd9d9",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px",
+                    "section-padding": "120px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Montserrat"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "headline-sm": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "label-md": ["Montserrat"],
+                    "body-lg": ["Montserrat"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .glass-card {
+        background: rgba(252, 249, 248, 0.7);
+        backdrop-filter: blur(12px);
+        border: 0.5px solid rgba(115, 92, 0, 0.1);
+      }
+      .luxury-shadow {
+        box-shadow: 0 30px 60px -12px rgba(115, 92, 0, 0.08);
+      }
+      .dotted-leader::after {
+        content: "";
+        flex: 1;
+        border-bottom: 1px dotted #735c00;
+        margin: 0 10px;
+        opacity: 0.3;
+      }
+      .hover-zoom:hover img {
+        transform: scale(1.05);
+      }
+      .btn-primary {
+        @apply border border-secondary px-8 py-3 font-label-md text-label-md hover:bg-primary/5 transition-all duration-300;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 bg-surface/70 backdrop-blur-xl border-b border-secondary/10 shadow-[0_8px_30px_rgb(115,92,0,0.05)]">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md tracking-tighter text-primary">
+                Aura Beauty Salon
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-secondary font-semibold border-b-2 border-secondary pb-1 font-label-md text-label-md" href="#">Services</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="#">Gallery</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="#">About</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="#">Blog</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all">Login</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:bg-primary/90 transition-all scale-105">Book Now</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-[921px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A luxurious, high-end beauty salon interior with minimalist cream-colored walls, soft ambient golden lighting, and elegant marble floors. The atmosphere is ethereal and tranquil, featuring contemporary minimalist furniture and expansive mirrors that reflect the soft, warm glow of the space. The overall aesthetic is sophisticated and restorative, perfectly aligned with a premium sanctuary for aesthetic care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCzyukSlXwvShrVCyCaKpIRSjFeISwJbZ_ohWjdFtKHi56ZsZOfbfRWOhuT1q7t95ttiKnl40uYEqdwWr9yOCUxCdVYa1y153OA0NTonv04sqYOGlFnvWRNM0TYyAReH6ubGIZ4_lNN4h-4KAG5XqsubgmvCyM77Vn1ynB2R6EgKO_cIrmfmF266kFCEOPzNVxfsdfKrpwfCaIRfjT4YdNd03RTavkZMea5qQW5dbOp1n2SG3LGpyuqHTbIROT1-Wrl8R-Wx5RJzvD"/>
+<div class="absolute inset-0 bg-primary/10"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-gutter w-full">
+<div class="glass-card luxury-shadow p-8 md:p-16 max-w-2xl rounded-xl">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">
+                    Transform Your Beauty, Elevate Your Confidence
+                </h1>
+<p class="text-on-surface-variant text-body-lg mb-10 max-w-md">
+                    Experience the pinnacle of luxury aesthetic care in a sanctuary designed for your complete restoration.
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-secondary text-white px-8 py-4 rounded-full font-label-md text-label-md hover:shadow-lg transition-all scale-105 active:scale-95">Book Appointment</button>
+<button class="border border-secondary text-secondary px-8 py-4 rounded-full font-label-md text-label-md hover:bg-secondary/5 transition-all">View Services</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Preview -->
+<section class="py-section-padding px-gutter max-w-container-max mx-auto">
+<div class="text-center mb-20">
+<span class="text-secondary font-label-md text-label-md tracking-widest uppercase">Our Artistry</span>
+<h2 class="font-headline-md text-headline-md text-primary mt-4">Curated Beauty Experiences</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Service Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl aspect-[4/5] mb-6 hover-zoom transition-transform duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="Close-up professional shot of a stylist working on long, flowing hair with warm golden tones. The lighting is soft and artistic, highlighting the texture and shine of the hair in a premium salon setting. The background is softly blurred to focus on the intricate hair styling process, evoking a sense of high-end aesthetic care and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDryEDAelo0DuwLNHiQkMxGN4GWb5Ayiv0uI2ic_Tn4J7xq_AV_OTPdAIErBx6XilFdshqbzYgjyfEXd4DjQByr84DYesOgk2jC-xcHYZtYbwZYEHXUuvOTVNIwBJZAvSzex2i5izmaHQw7yv3Epagvl22E1UCfiexNkFeK0eU7EyWP0SDFsDnPUiEJ2Bl6Dy12npUblAtJJoqdUNZATo_gU5uY42teFWTreti2IUweEUviF5dZujXwjWG6xxtV2qS-NbUxQmkDczuP"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="flex items-center dotted-leader">
+<h3 class="font-headline-sm text-headline-sm text-primary">Hair Styling</h3>
+<span class="text-secondary font-body-md">$85+</span>
+</div>
+<p class="text-on-surface-variant text-body-md mt-2">Precision cuts and editorial styling tailored to your unique features.</p>
+</div>
+<!-- Service Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl aspect-[4/5] mb-6 hover-zoom transition-transform duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="A professional hair coloring session in a high-end salon, focusing on vibrant, sophisticated color application. Soft, diffused lighting captures the depth of the hues being applied. The scene is minimalist and clean, reflecting an atmosphere of professional expertise and artistic beauty transformation with a restorative, ethereal vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOQI4Nu45aMk-BmuaajwWBFzX6RFzYGRku156a8gTogXjGPqjFAb-28W7dCGOkLLkQydqugYoM1gDQBp5kqTjlzBwJQpLtNyiPrVoo71sLBhoCIr_2fRWL-8rAKh8UG6Wt3HZx-rbZzVkpldJLk4uKhSvjGUuECE4NeReOorVznSqsxC7wyZA_coFpviI6gejTDtooqY1d3J_bqofLp0dnc_uipW23K1aVCQC2TyqzyxrkOB7TbdIU9ES-vRZBWfGcE8rrtgYnI1uK"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="flex items-center dotted-leader">
+<h3 class="font-headline-sm text-headline-sm text-primary">Hair Coloring</h3>
+<span class="text-secondary font-body-md">$150+</span>
+</div>
+<p class="text-on-surface-variant text-body-md mt-2">Signature balayage and multi-dimensional color treatments.</p>
+</div>
+<!-- Service Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl aspect-[4/5] mb-6 hover-zoom transition-transform duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="Exquisite bridal makeup application featuring a bride in a serene, luxurious setting. The lighting is bright and high-key, emphasizing a glowing, natural finish. The aesthetic is clean and minimalist, showcasing sophisticated artistry that enhances confidence and beauty for a restorative, ethereal bridal experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv42x_Xf3aiONxSkYKhcliaaiBKmmtYvYrL6P2vNv6SGzqNhVZrDn44Lm4Q0ChX6Xm6LDjWybCxGPymPyyBlT3-Z408nm_vxZ4CUv_SizvuySEbv1Wj1gA4WHCCZOUxxOQZBIrDMWnndXLruDglkg6BiIJhYZn8PXjfcD55WSsfLtwsJ5r6_PKCewS4T8H44d7DF8yIG6YOLeezSiLvlcaqhgSxUYg8Lc5aW38N4FsXEeRdv8wrpo-pM1l7yrkcMhJQN-3yh0h1FL1"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="flex items-center dotted-leader">
+<h3 class="font-headline-sm text-headline-sm text-primary">Bridal Makeup</h3>
+<span class="text-secondary font-body-md">$200+</span>
+</div>
+<p class="text-on-surface-variant text-body-md mt-2">Timeless, ethereal beauty looks for your most significant moments.</p>
+</div>
+<!-- Service Card 4 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl aspect-[4/5] mb-6 hover-zoom transition-transform duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="A serene facial and skincare treatment being performed in a tranquil, luxury spa. A client lies comfortably while a professional applies a premium treatment under soft, diffused lighting. The room is decorated in light cream tones with minimalist accents, creating a sense of immediate calm and high-end sanctuary-like care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGzr8un29RT_OMSZnnJYjh4xV3EYh8faoNcPoZjDWTFLIIK8cBeTABAydMwd9YbSLC2yhGYCB605fymlcmIqYvjZrBPuQRqTg4GoohiqAJQa_Cw-nRNNk9qSXF7LbJcweD9hv70wfZSP5AXtOq-3KdjvZXLfLRMG8RrtoMoL95rIcMQhNZTAhVEi0zY6OiNxBLOYNlMJXRHu16zUB6NBM9AhtKgz6nxQCKg5JdDWNnC_1GzPAyAtJgnMrf2NF6GL0exqTeNLnIyR-n"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="flex items-center dotted-leader">
+<h3 class="font-headline-sm text-headline-sm text-primary">Facial &amp; Skincare</h3>
+<span class="text-secondary font-body-md">$120+</span>
+</div>
+<p class="text-on-surface-variant text-body-md mt-2">Revitalizing treatments using medical-grade organic products.</p>
+</div>
+<!-- Service Card 5 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl aspect-[4/5] mb-6 hover-zoom transition-transform duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="Elegant nail art application in a modern, boutique nail studio. The focus is on the intricate, minimalist design being created on well-groomed nails. The setting is bright and airy, with soft gold accents and a neutral color palette that evokes a feeling of sophisticated, detailed luxury and personal aesthetic care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZwoCxhRz7LBF0emcxnVO3CrOZXtuTbi-bXVphPguj7Rks-78LalUhd9DW8N2NKs7R5kBlmmhieBtbMqNaw43f_BvaIDk33S-P2JjlyCgAvuYUQsmS1SHof2CjvtTNHgXVB6xqaT5NsSON2ZVrQnsfvYx020ADReREY7kKifJkrZnOjvosXq14NtqWcjaT113w9Tpb-6fPik9yYrEGmFTZ4JhYQ1SvrY9suaFI1DBeiAxwJi-aKRjEvtHZEUqyuKwWUuMRb-Fox1_i"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="flex items-center dotted-leader">
+<h3 class="font-headline-sm text-headline-sm text-primary">Nail Art</h3>
+<span class="text-secondary font-body-md">$60+</span>
+</div>
+<p class="text-on-surface-variant text-body-md mt-2">Precision manicures and creative, minimalist nail designs.</p>
+</div>
+<!-- Service Card 6 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl aspect-[4/5] mb-6 hover-zoom transition-transform duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="A soothing spa and massage environment featuring warm, ambient lighting, smooth stones, and aromatic oils. The aesthetic is deeply restorative and minimalist, with soft cream and sage green accents. The scene communicates a profound sense of tranquility and luxury, inviting clients into a sanctuary of calm and high-end wellness care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3JCIBXGgfDUaH5-osTgMEO6NvRFRSgIy2Xklx69-Pmo3VwBIuSSEZ1_BeMYVulQrYefmTsDVYCxbBDevkJq9aDAxO7mudeZ8AlrmxJ6d59gaLYfx_VRjltSFN5buKvjl5_r8rqh9W8XarECmdhxcXrBufLyVGy4oOSwv6ACyvhosdrAKDJsXhrg2J-hvxhbzhA9LRaeTsQVZbBOE-naXxI_4alZYknH21GWFtVvadD_ApbAj9lJqrC2FZGh2SAlmeN9tQawCG7n0j"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="flex items-center dotted-leader">
+<h3 class="font-headline-sm text-headline-sm text-primary">Spa &amp; Massage</h3>
+<span class="text-secondary font-body-md">$110+</span>
+</div>
+<p class="text-on-surface-variant text-body-md mt-2">Deeply restorative body therapies in a sanctuary of calm.</p>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="bg-surface-container-low py-section-padding px-gutter">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full border border-secondary/20 flex items-center justify-center mb-6 bg-white/50">
+<span class="material-symbols-outlined text-secondary text-3xl">verified</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">Certified Experts</h4>
+<p class="text-on-surface-variant text-body-md">Our stylists are world-trained artists dedicated to perfection.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full border border-secondary/20 flex items-center justify-center mb-6 bg-white/50">
+<span class="material-symbols-outlined text-secondary text-3xl">eco</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">Premium Products</h4>
+<p class="text-on-surface-variant text-body-md">We use only the finest organic and scientific-grade products.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full border border-secondary/20 flex items-center justify-center mb-6 bg-white/50">
+<span class="material-symbols-outlined text-secondary text-3xl">volunteer_activism</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">Personalized Care</h4>
+<p class="text-on-surface-variant text-body-md">Every treatment is uniquely tailored to your lifestyle.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full border border-secondary/20 flex items-center justify-center mb-6 bg-white/50">
+<span class="material-symbols-outlined text-secondary text-3xl">diamond</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">Affordable Luxury</h4>
+<p class="text-on-surface-variant text-body-md">High-end experiences designed to be part of your routine.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Slider -->
+<section class="py-section-padding px-gutter overflow-hidden">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-primary">Voices of Radiance</h2>
+</div>
+<div class="flex gap-8 overflow-x-auto pb-8 snap-x no-scrollbar">
+<div class="min-w-[320px] md:min-w-[450px] snap-center glass-card p-10 rounded-xl luxury-shadow">
+<div class="flex text-secondary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-body-lg text-on-surface italic mb-8">"Aura is more than a salon; it's a sanctuary. I left feeling not just beautiful, but completely renewed. The attention to detail is unparalleled."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a elegant woman with a confident, serene expression, featuring luminous skin and softly styled hair. She is captured in a high-key, minimalist setting with soft, warm lighting that emphasizes a modern light-mode aesthetic. Her appearance radiates confidence and restoration, echoing the sophisticated branding of a luxury beauty salon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmORE9UUftPVRkTmkAVeEGaFT0j2aeGRqGX2SvbJEcRWMrK-Dcjz6xyD9NNjJM3K1QDbWbdL3uRcWDkvSEjiMwsXU_B4hz53-d9ipGI647bHFLY-9tSPf-idGR9P13QlIM4E1vhQihw8ayAdLAnKSFt3hAfIuwh0UBvycHBYYdk2hhfdiPpnJ1qI1vsbZhAdssuUJ3v6qkt9JJgV90FIt2fE1crQTHsLkgKsoHtl02EqEXkzDz8hRfJHIm1MvhLgMGepfA1AzsIgYq"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Elena Rodriguez</p>
+<p class="text-on-surface-variant text-xs">Vogue Contributor</p>
+</div>
+</div>
+</div>
+<div class="min-w-[320px] md:min-w-[450px] snap-center glass-card p-10 rounded-xl luxury-shadow">
+<div class="flex text-secondary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-body-lg text-on-surface italic mb-8">"The bridal package was an absolute dream. My makeup stayed perfect all day and I felt like the most radiant version of myself. Truly elite service."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a sophisticated person with a calm and confident demeanor, captured in a clean, high-end environment with soft ambient lighting. The style is minimalist and editorial, emphasizing clear, healthy skin and professional styling. The image conveys a sense of tranquility and high-quality care, fitting for a premium beauty and aesthetic brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjRZdMl_7dzuf03naF1hSVHStuG2nu2e9F0r9-_beAcgIhalgt4ipjtug8VqfVwIoe2zlmdyWOiwrZ7AiZOKu6WQMSZBaj_PwC9KFrvhw-Eui55yakuVELmIGu1Y5lvNnVd9ayzCOvypYw5uvr-n84VbmKWaRbiutpHT1LlSt99HyXThwdC3JK1g6tbExPBn2YEDAUdZFyjRlvmwUUkNhLAXVpgMT4vM206nJ844itXEOYPmz2Y-MSd9tut0MRtStzchj8tkAnFHet"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Julian Thorne</p>
+<p class="text-on-surface-variant text-xs">Professional Architect</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Stylists -->
+<section class="py-section-padding bg-surface-container">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div>
+<span class="text-secondary font-label-md text-label-md tracking-widest uppercase">The Artisans</span>
+<h2 class="font-headline-md text-headline-md text-primary mt-4">Masters of Aesthetic</h2>
+</div>
+<a class="text-secondary font-label-md text-label-md hover:underline decoration-1 underline-offset-8" href="#">Meet Full Team →</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="group">
+<div class="relative overflow-hidden rounded-xl aspect-[3/4] mb-6">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105" data-alt="Professional portrait of a high-end hair stylist with a sophisticated and artistic appearance. The setting is a minimalist, luxury salon with soft golden lighting and clean lines. The image is editorial in style, focusing on the stylist's confident expression and refined aesthetic, capturing the essence of expertise and artisan beauty care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJPmYCUfLTZn_R-InLY1edbrvt6RZU40Jryc1P6dt1StreHYwOYeiMBQlJajVFGmgvjS_ToAERraprhy2RfEwBSkdYXPxX561cdUDrj5EAWfqzopapYenk-UDZG_qQi75tvRg4_8VeSMNt4JjYUraHNBXWuakpoK-1B39pa9zRl6V6tqlmpcDvpcJA3mxCIscfu1OuJcKgWL-3ovpHWgr8ET9ZtcFpbuGYx3rdMgt30YEY2oRuRCLNorGOBO8h7DpPu9W3YQtChp5Y"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Sofia Laurent</h3>
+<p class="text-secondary font-label-md text-label-md mt-1 mb-4">Master Colorist</p>
+<p class="text-on-surface-variant text-body-md">15 years of transforming hair into canvas-like art across Paris and NYC.</p>
+</div>
+<div class="group">
+<div class="relative overflow-hidden rounded-xl aspect-[3/4] mb-6">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105" data-alt="Editorial portrait of a premium bridal makeup artist in a bright, ethereal studio setting. Soft, high-key lighting illuminates the artist's professional and serene expression. The aesthetic is modern and minimalist, featuring a palette of whites and soft creams that emphasize a sense of restorative beauty and sophisticated high-end artistry." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLmDlufhkx_-9_w-7nt6XOfHca7T4beEXYjPapAoVNDkPSiMoYnZ6VAFxzdCTkNEj3fxZsn3L5_sD0qCrkajzXiaOuMylLbO2b15xnjrLFHVNcz4FuW-c-ebjGhEKQYeGLrzbULDqnE_XHq7W2EbkejEEvPuvO-iyHfnBMutV8q_XkZmFHbWUiN7ePtiPKdWJjeYPJY3EuTFAfIOrI3PSHiV8KMlULhO6kKrCBCpjEPO-WzQmtlV1WvLIdPBUT2wSjLSMBpS2Vb4Hq"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Marcus Vance</h3>
+<p class="text-secondary font-label-md text-label-md mt-1 mb-4">Editorial Stylist</p>
+<p class="text-on-surface-variant text-body-md">Specializing in high-fashion editorial looks and timeless bridal transformations.</p>
+</div>
+<div class="group">
+<div class="relative overflow-hidden rounded-xl aspect-[3/4] mb-6">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105" data-alt="Close-up portrait of an aesthetic skincare specialist in a tranquil, luxury spa environment. The lighting is soft and diffused, creating a calm and restorative atmosphere. The specialist has a confident and welcoming expression, reflecting professional expertise and a commitment to personalized, high-end skincare treatments in a boutique setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3v5jeRkPSa8nYz_8h6xLkWyQJTT5e_3lEpV_4oZFLgF2f6aY7f1lMQmWX_o86kmb53-wc_ntJWA_A-ecsYwjuodEVLb-9nfaflOMfZd_JVASglgF6GP73ucMXs6paSbM4zTyB9ehm6wpdGrADA17LA46YN3dS8nJU-qfcbG3SdO0YWYLLflooesqkHG3ti1XklNDfIUlV3PGm-pcFhD2AOyHQOhQJGX2oTNt2fDN82Npi5XRu-lRt7J345fk5fMRfHYJKmHCu2UY2"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Dr. Aria Chen</h3>
+<p class="text-secondary font-label-md text-label-md mt-1 mb-4">Skincare Specialist</p>
+<p class="text-on-surface-variant text-body-md">A pioneer in medical-grade holistic skincare and restorative facial therapies.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Masonry Preview -->
+<section class="py-section-padding px-gutter">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-primary">Transformative Moments</h2>
+<p class="text-on-surface-variant mt-4">A glimpse into our world of restorative artistry.</p>
+</div>
+<div class="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+<div class="rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500">
+<img class="w-full" data-alt="A stunning before and after hair transformation showcasing a dramatic color change to a multi-dimensional blonde balayage. The lighting is professional and bright, emphasizing the shine and texture of the hair. The setting is a minimalist luxury salon, reflecting a sense of confident beauty and high-end aesthetic care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6UvsaGA_LoPwPEoSJLC41ou2LYQOw0CmhuC1PebmiDHYfm7VMA-Br2nL_LldDxsPOPY_KfTtxESpDTtRbiYbTdNUTwEcu5gi_jns8tRQufiNAOqliHaeGNEMuwD6J2BkWN1TVYeUmYw9pIbbbPuBrU5Xbdb3ULlNZHGFzsqBDdb4AQBOljYUWCiinzygcgg6rU4mSd9Zy-2kF3jZ66nludEupRBXlFhUMCTUIDHZYlXJY3A_p5WBe65sDtuOZxeJD44FzqGiCzOEu"/>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500">
+<img class="w-full" data-alt="A focused close-up of an elegant facial treatment with organic botanicals. The scene is illuminated by soft, natural light, highlighting the tranquil and restorative atmosphere. The aesthetic is clean and minimalist, evoking a sense of sanctuary and high-end skincare expertise in a professional boutique setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNgUrpxkLRXH_NJWYJNlnv_auwl4bBfiS7RtdNpSjO1PbiDEBv_fdaGjSO4k39phfWiMFDWZSM0Gm9-ZPkhod_qSD1Q309Nwf3tXHKpO5efBZ0Y37jgBRmobrm9syIRptyg2dIZy9GXI6oco3xEeTO0yDSHVJwNvesugtZ17z5xjc5zSfDEhl02F-MKDJTiTHnNYjE5gy9RD1ljQ7JAN2-eIYF_UkKy-wu_YH1y13OekPxAOFPPjA47kPwZz4_u1QLejV0qwXDbDo7"/>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500">
+<img class="w-full" data-alt="A professional nail art design featuring minimalist geometric patterns on healthy, well-groomed nails. The photo is taken in a bright, modern studio with soft warm lighting. The overall mood is sophisticated and clean, emphasizing detailed artistry and a high-end boutique beauty experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwKkGtBVYk-l9m2pRWLTU06tOjgeMCWsM6Zhra8j9eSdXchRqE5cjSdvS3TKH56zIEbzjIdyKxyy38dl1qlQAJYS_4NZTsaIAgFwzxO7dwzdd50AGeIEEnJxqR3aDbtJxBBCbvQvPXp4pqLM7qrluaBlUzTqEDVOSMWvU31Af9RA1yQorrONOorXmeswyC_F-cVBeyPC8wmJ-82GaMCIOqvHOXyPhIUszOTQ3nzQy9PgIq5dZ_yx-IpqQLKgstXSW0lEPUKmwj2gPe"/>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500">
+<img class="w-full" data-alt="Detail shot of high-end cosmetic application in a serene, professional environment. The lighting is soft and diffused, creating an ethereal glow around the subject. The style is editorial and minimalist, focusing on the precision of the makeup artistry and the sense of confidence it instills in a luxury salon context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgVH68uTu2NSQfEoYjBWwpuxCZmLys7og70GClC5WXFj8K8mECq_jSzb1wVzr0wJMpuKVWvOsGL_kE0_inCknXhCtRla3tZ-CdArcuL_qTaQXzNqltWjkosyVVU70mBRDxzfOAW-yCvwTLXSDVzwU-Ibp9qAv07um8ywB_rhaS3PL6djaE9zlfqNgcMha4wxHd4abNdqpc3MtmXrkbxsgn0AYUWQOxZ50Bleu8ImUajTqtI0hGNfpLCoqeAOvtep3x87E1gR_IThlT"/>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500">
+<img class="w-full" data-alt="A luxurious spa treatment room with soft flickering candles, warm wood textures, and plush white linens. The atmosphere is profoundly tranquil and restorative, illuminated by low-key, ambient golden lighting. The scene represents an elite sanctuary of calm designed for high-end aesthetic care and personal wellness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5Lcfxy0drYfeZO8ElL3nOYYFhL_YcaEjRwtXrMCGUaR8fCtEtPSeCHOGIE5N89MoSYWCLgn52mRAi1kFue5hAprwCNEprIiHU-JJHnexZScQGbH5o4KSf4QWiS0Ue97r85O3x6XVVraZU12DqLSnw55inmoldriGND9bIQXnUnK8DYFsSfQgSz5ZNyiVtNdjbPQmeb04zuyrYuDx8YPgK320mGFbynPjPkyZQ70h7Bgih9op6sGBYuH9XknzafPQPAjCY5eEd_jiC"/>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500">
+<img class="w-full" data-alt="Close-up of a perfectly executed bridal hairstyle with delicate floral accents. The lighting is soft and high-key, highlighting the intricate braids and texture. The setting is clean and minimalist, communicating a sense of timeless elegance and sophisticated beauty artistry in a luxury salon environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUwEp3vIdAti6CbRymtSqJLIPxusOv2vkAqommIjhPyxsAs823LPGcOdaosTXrlg7KJNtHyZjMTdYc0PgxNJHsXXf_h4mLJauxY-2pq00haTSBS-ZloKGHbsUOj--iTaX-TI1mQfoHeIDWtDLoldVASYQg2dFtaHAQji2JDYpn5akLScYTBjXp-2w7evGhkqKyxISfDmM-_c_0uc6oeF7JAQQwBVJ5mzGp2m7T3TUTPzxsIrXAjHndNqJIhvK4RcmQQtkg8laqo7KG"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact CTA Banner -->
+<section class="py-section-padding px-gutter">
+<div class="max-w-container-max mx-auto bg-primary rounded-2xl p-12 md:p-24 relative overflow-hidden text-center text-on-primary">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
+<div class="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full -ml-24 -mb-24"></div>
+<div class="relative z-10">
+<h2 class="font-display-lg-mobile md:font-headline-md text-on-primary mb-8">Ready to Elevate Your Radiance?</h2>
+<p class="text-on-primary/80 text-body-lg mb-12 max-w-xl mx-auto">Book your personalized consultation today and begin your journey towards restored confidence and timeless beauty.</p>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<button class="bg-white text-primary px-10 py-4 rounded-full font-label-md text-label-md hover:shadow-2xl transition-all transform hover:-translate-y-1">Book a Session</button>
+<a class="text-white border-b border-white/30 font-label-md text-label-md hover:border-white transition-all pb-1" href="tel:+123456789">Call (555) Aura-Care</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest py-section-padding border-t border-outline-variant/30">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-gutter max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-sm text-headline-sm text-primary mb-6">Aura Beauty Salon</div>
+<p class="text-on-surface-variant text-body-md mb-8">A sanctuary of calm and high-end aesthetic care, where every service is treated as a piece of art.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-secondary/20 flex items-center justify-center text-secondary hover:bg-secondary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">public</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-secondary/20 flex items-center justify-center text-secondary hover:bg-secondary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">favorite</span>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary mb-6 tracking-widest uppercase">Navigation</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-secondary underline-offset-4 hover:underline transition-opacity" href="#">Services</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary underline-offset-4 hover:underline transition-opacity" href="#">Our Artisans</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary underline-offset-4 hover:underline transition-opacity" href="#">The Gallery</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary underline-offset-4 hover:underline transition-opacity" href="#">Beauty Blog</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary mb-6 tracking-widest uppercase">Legal</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-secondary underline-offset-4 hover:underline transition-opacity" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary underline-offset-4 hover:underline transition-opacity" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary underline-offset-4 hover:underline transition-opacity" href="#">Careers</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary underline-offset-4 hover:underline transition-opacity" href="#">Sustainability</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary mb-6 tracking-widest uppercase">Contact</h5>
+<ul class="space-y-4 text-on-surface-variant text-body-md">
+<li>123 Serenity Blvd,<br/>Restoration District, NY 10001</li>
+<li>hello@aurasalon.com</li>
+<li>(555) 287-2227</li>
+</ul>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-gutter mt-20 pt-8 border-t border-outline-variant/10 text-center text-on-tertiary-fixed-variant text-label-md font-label-md">
+            © 2024 Aura Beauty Salon. All rights reserved.
+        </div>
+</footer>
+<script>
+        // Micro-interactions and subtle scroll effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            // Select elements to animate on scroll
+            document.querySelectorAll('section > div').forEach(el => {
+                el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+                observer.observe(el);
+            });
+        });
+    </script>
+</body></html>

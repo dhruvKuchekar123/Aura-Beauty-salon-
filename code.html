@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Beauty Salon | User Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e4e2e1",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#debfc2",
+                    "primary-container": "#fadadd",
+                    "on-surface-variant": "#4f4445",
+                    "on-tertiary-fixed-variant": "#404943",
+                    "background": "#fcf9f8",
+                    "error-container": "#ffdad6",
+                    "secondary": "#735c00",
+                    "tertiary-fixed": "#dce5dd",
+                    "outline": "#807475",
+                    "on-tertiary-container": "#5d6660",
+                    "inverse-surface": "#303030",
+                    "surface-tint": "#70585b",
+                    "inverse-primary": "#debfc2",
+                    "inverse-on-surface": "#f3f0f0",
+                    "secondary-fixed": "#ffe088",
+                    "surface-container": "#f0eded",
+                    "on-primary-fixed": "#281719",
+                    "primary-fixed": "#fbdbde",
+                    "on-secondary-fixed": "#241a00",
+                    "on-secondary-container": "#745c00",
+                    "surface-bright": "#fcf9f8",
+                    "on-primary-fixed-variant": "#574144",
+                    "tertiary-fixed-dim": "#c0c9c1",
+                    "primary": "#70585b",
+                    "surface-container-high": "#eae7e7",
+                    "on-surface": "#1b1c1c",
+                    "surface-variant": "#e4e2e1",
+                    "surface": "#fcf9f8",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#151d19",
+                    "tertiary-container": "#dbe4dc",
+                    "surface-container-low": "#f6f3f2",
+                    "tertiary": "#58605a",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#d2c3c4",
+                    "on-background": "#1b1c1c",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#765e61",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#fed65b",
+                    "secondary-fixed-dim": "#e9c349",
+                    "on-secondary-fixed-variant": "#574500",
+                    "surface-dim": "#dcd9d9",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px",
+                    "section-padding": "120px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Montserrat"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "headline-sm": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "label-md": ["Montserrat"],
+                    "body-lg": ["Montserrat"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(252, 249, 248, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 0.5px solid rgba(115, 92, 0, 0.1);
+        }
+        .dotted-leader {
+            display: flex;
+            align-items: baseline;
+        }
+        .dotted-leader::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px dotted #735c00;
+            margin: 0 8px;
+            opacity: 0.3;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d2c3c4;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen selection:bg-primary-container selection:text-primary">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="w-64 fixed inset-y-0 left-0 bg-surface-container-lowest border-r border-outline-variant/30 hidden md:flex flex-col z-50">
+<div class="p-8">
+<span class="font-headline-md text-headline-md tracking-tighter text-primary">Aura Beauty Salon</span>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-container text-on-primary-container font-semibold transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="text-label-md font-label-md">Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/5 transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md font-label-md">History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/5 transition-all" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-label-md font-label-md">Favorites</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/5 transition-all" href="#">
+<span class="material-symbols-outlined">card_membership</span>
+<span class="text-label-md font-label-md">Loyalty</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/5 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</nav>
+<div class="p-6 mt-auto border-t border-outline-variant/20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Elena Vance</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Premium Member</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-gutter md:p-margin-desktop bg-background/50 relative">
+<!-- Header section -->
+<header class="flex justify-between items-end mb-12">
+<div>
+<h1 class="font-display-lg text-display-lg text-primary mb-2">Welcome, Elena</h1>
+<p class="text-body-lg text-on-surface-variant">Your sanctuary for restoration awaits.</p>
+</div>
+<div class="hidden md:block">
+<button class="px-8 py-3 border border-secondary text-secondary rounded-full text-label-md font-label-md hover:bg-primary/5 transition-all uppercase tracking-widest">
+                        Book New Service
+                    </button>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Appointments Section -->
+<section class="lg:col-span-8">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-sm text-headline-sm text-primary">Upcoming Appointments</h2>
+<a class="text-label-md font-label-md text-secondary hover:underline underline-offset-4" href="#">View Calendar</a>
+</div>
+<div class="space-y-4">
+<!-- Appointment Card 1 -->
+<div class="glass-panel p-6 rounded-2xl flex flex-col md:flex-row md:items-center gap-6 hover:scale-[1.01] transition-transform duration-300">
+<div class="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close-up of a high-end facial treatment session in a luxury spa. The lighting is soft and warm, highlighting the professional skincare products and the calm expression of the client. The aesthetic is clean and minimalist with a palette of soft creams and muted pinks, reflecting the Aura Beauty Salon brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-LXSw5NHcMyd3n_Sahx7YQcYfoItBWHzwGxPtTXEvJuchTrkjQUzXPy1jkKg-4mH7pePwlu8YphR4uhnDtNnT9B4eWEGyfEPegQKsZ-9SMIl_V8zOAoz17KZc8jCu2PqF8sl-n1QjhffPJM66OXpexoVAZCKLqweBUPcuZ2NhS2WbnkmndKvprH65ZHYjpSNA9-uIAt7X8u7qBc1dEgg0LxpE3r0x8Rn6SClSZ0PC28g0PnpOFY6AUkUaH94etKyXxpdIvtMC0nPY"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-[10px] font-label-md uppercase tracking-widest text-secondary">Confirmed</span>
+</div>
+<h3 class="font-headline-sm text-[20px] text-on-surface mb-1">Celestial Radiance Facial</h3>
+<p class="text-body-md text-on-surface-variant">With Master Aesthetician Sarah J.</p>
+</div>
+<div class="md:text-right">
+<p class="font-headline-sm text-[20px] text-primary">Oct 24</p>
+<p class="text-body-md text-on-surface-variant">2:30 PM • 90 min</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-primary/5 rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 hover:bg-error/5 rounded-full transition-colors text-error">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<!-- Appointment Card 2 -->
+<div class="glass-panel p-6 rounded-2xl flex flex-col md:flex-row md:items-center gap-6 hover:scale-[1.01] transition-transform duration-300 opacity-80">
+<div class="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A tranquil massage room setup with golden hour light streaming through sheer curtains. Smooth basalt stones and organic aromatherapy oils are neatly arranged on a bamboo tray. The scene is bathed in a warm, ethereal glow with a focus on calm, earthy tones and premium spa textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr0Ag41CAbDNtzSBI90JQhl6RI7f_ez2IkZaQ7nA8-QgY66NXNmOf4YFbz0coIxuuvp0_Zx_SPU2TqykIHz7siW-NzTaNSYt65IFRmSPPeTXXzeGI5FCTUGjsxgX2JEaLrzvZkoqRoQxNPXWjHOPWml05auN2DckujFhxBCbLqytDjZ_Lpmt0cqQWy7wqVmvdqiCkmqB4iB-cuL595d1r_8ftTF7Q-wMImBszdEjH8fW1ZtN_gFWlzOZ2RrrBLF09Al8WkLqSu41ZW"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="text-[10px] font-label-md uppercase tracking-widest text-on-surface-variant">Pending</span>
+</div>
+<h3 class="font-headline-sm text-[20px] text-on-surface mb-1">Signature Zen Massage</h3>
+<p class="text-body-md text-on-surface-variant">With Therapist Liam Chen</p>
+</div>
+<div class="md:text-right">
+<p class="font-headline-sm text-[20px] text-primary">Nov 02</p>
+<p class="text-body-md text-on-surface-variant">10:00 AM • 60 min</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-primary/5 rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Favorite Services Quick Book -->
+<div class="mt-12">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-6">Favorite Services</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="glass-panel p-5 rounded-2xl flex items-center justify-between group cursor-pointer hover:border-secondary transition-all">
+<div>
+<p class="font-headline-sm text-body-lg text-on-surface mb-1">Luxe Manicure</p>
+<p class="text-label-md font-label-md text-secondary">$65</p>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">add_circle</span>
+</div>
+<div class="glass-panel p-5 rounded-2xl flex items-center justify-between group cursor-pointer hover:border-secondary transition-all">
+<div>
+<p class="font-headline-sm text-body-lg text-on-surface mb-1">Hydra-Infusion Ritual</p>
+<p class="text-label-md font-label-md text-secondary">$180</p>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">add_circle</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar Content -->
+<aside class="lg:col-span-4 space-y-8">
+<!-- Loyalty Card -->
+<div class="bg-primary text-on-primary p-8 rounded-3xl relative overflow-hidden shadow-2xl">
+<div class="relative z-10">
+<span class="text-[10px] font-label-md uppercase tracking-[0.2em] opacity-80">Aura Rewards</span>
+<div class="mt-6 mb-8">
+<h3 class="text-display-lg-mobile font-display-lg leading-none">2,450</h3>
+<p class="text-label-md font-label-md mt-1 opacity-90">Points Accumulated</p>
+</div>
+<div class="space-y-4">
+<div class="w-full h-1 bg-white/20 rounded-full overflow-hidden">
+<div class="w-[75%] h-full bg-secondary-fixed"></div>
+</div>
+<div class="flex justify-between text-[11px] font-label-md uppercase tracking-wider">
+<span>Gold Tier</span>
+<span>550 pts to Platinum</span>
+</div>
+</div>
+<button class="mt-8 w-full py-3 bg-surface text-primary rounded-xl text-label-md font-label-md hover:bg-primary-container transition-colors">
+                                Explore Rewards
+                            </button>
+</div>
+<!-- Abstract Background Decoration -->
+<div class="absolute -bottom-10 -right-10 w-48 h-48 bg-primary-fixed-dim/20 rounded-full blur-3xl"></div>
+<div class="absolute -top-10 -left-10 w-32 h-32 bg-secondary-fixed/10 rounded-full blur-2xl"></div>
+</div>
+<!-- Recommended Offers / Small Cards -->
+<div class="glass-panel p-6 rounded-3xl">
+<h3 class="font-headline-sm text-body-lg text-primary mb-4">Recommended for You</h3>
+<div class="space-y-4">
+<div class="flex gap-4 group cursor-pointer">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Macro photography of rose-scented bath salts and dried lavender petals on a white marble surface. The lighting is ethereal and bright, creating a serene, high-end therapeutic atmosphere. The color palette consists of soft purples, creamy whites, and golden accents, aligned with a premium salon experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl5iH9EXMWEoneSGZE9jZ3P9OmoFQGMW1sYLvXH13_aaczFA262zEBqGCYdjcN6Tf-4S3ALOvPDXkQ7QT-14eWpw88T4ymglAJ0lwT9ELAPHOINHvvE7GjF1eabB1AiSoeQE0ShRHs0f8FB1dZAsOztvLYKTFWIqnTTYDmbMWTZX6IDGH-Q-ckNHzIjIYojJDQTFeHDDesyue3UnurHkAA1zqvzBjcjeY6_8CD2wvNC0CTgGeki9Vg75SyF9TTNEwYb7u3hky1UhAz"/>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface mb-1">Lavender Relaxation Kit</h4>
+<p class="text-[12px] text-on-surface-variant">Redeem with 500 points</p>
+</div>
+</div>
+<div class="flex gap-4 group cursor-pointer">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="An artistic shot of a warm basalt stone massage set amidst a backdrop of soft focus greenery. The atmosphere is one of profound stillness and luxury, with light reflecting off the smooth, dark stones. The overall design language is restorative, featuring neutral tones and a minimalist spa aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPr_xzOBJLFDJ7Oc5LxhHTaUYdm5UmuRC89IiLm4I6tBrr3nFnz8emaJlSTLoeHDCAepqXHPQhvJG0Yqt6UsSc60xa2TyXiI4RxmJD5PHHjTClVHb6FaSKWpSkzk7_hdgXqghOVECyqhPv4QhyhhLEJHc-A1DNqLOegMj_UOS6hnsTC2TtCvhhr7_7nRLbzFudAHCLyKz28pXCwOEJVV00MGpMh7VzmodD9VuG49CM8aw2oslg5tf7Ldb1V7H-7x7I9tdNMxF0Dufh"/>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface mb-1">Aromatherapy Upgrade</h4>
+<p class="text-[12px] text-on-surface-variant">Free for Gold Members</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Contact/Support Mini Card -->
+<div class="border border-outline-variant/30 p-6 rounded-3xl text-center">
+<span class="material-symbols-outlined text-primary mb-2">support_agent</span>
+<p class="text-label-md font-label-md text-on-surface mb-1">Need assistance?</p>
+<p class="text-[12px] text-on-surface-variant mb-4">Our concierge is here for you 24/7</p>
+<button class="text-secondary text-label-md font-label-md border-b border-secondary/30 hover:border-secondary transition-all">Chat Now</button>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface/80 backdrop-blur-xl border-t border-outline-variant/20 flex justify-around items-center py-3 px-4 z-[60]">
+<a class="flex flex-col items-center gap-1 text-secondary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="text-[10px] font-label-md uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-[10px] font-label-md uppercase">Favs</span>
+</a>
+<div class="-mt-8 w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined text-white">add</span>
+</div>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">card_membership</span>
+<span class="text-[10px] font-label-md uppercase">Loyalty</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-md uppercase">Profile</span>
+</a>
+</nav>
+<footer class="md:ml-64 bg-surface-container-lowest py-12 border-t border-outline-variant/30">
+<div class="px-gutter max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8">
+<span class="font-headline-sm text-headline-sm text-primary">Aura Beauty Salon</span>
+<div class="flex gap-8 text-on-surface-variant text-label-md font-label-md">
+<a class="hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-secondary transition-colors" href="#">Terms</a>
+<a class="hover:text-secondary transition-colors" href="#">Careers</a>
+</div>
+<p class="text-on-surface-variant text-[12px] opacity-70">© 2024 Aura Beauty Salon. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.addEventListener('mouseenter', () => {
+                panel.style.boxShadow = '0 20px 40px rgba(115, 92, 0, 0.05)';
+            });
+            panel.addEventListener('mouseleave', () => {
+                panel.style.boxShadow = 'none';
+            });
+        });
+
+        // Simple smooth scroll behavior (if internal links added)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body></html>

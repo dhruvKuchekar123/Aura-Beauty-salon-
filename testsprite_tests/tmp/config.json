@@ -1,0 +1,25 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:5174",
+  "loginUser": " test@example.com",
+  "loginPassword": "123456abc",
+  "executionArgs": {
+    "projectName": "salon website",
+    "projectPath": "d:\\FullStack Projects\\my AI based projects\\salon website",
+    "testIds": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC005"
+    ],
+    "additionalInstruction": "For TC005, the viewport must be resized to a mobile width (e.g. 375px) before attempting to click the mobile menu button, because the menu is hidden on desktop screens (md:hidden).",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-u7zOYbpphXU9-Nf8Nn2IHH6YiFCZBj1wuoFVxJFQ4cpCX6KK4u3s71DvFjAfXHqaiRpqdjf_5FTdWBs5kHklc558IlzAqvQFpOm6xbWmpQYMkjURjP_7RnW7RWZuYYxxnMk"
+    }
+  },
+  "serverPort": 60743
+}

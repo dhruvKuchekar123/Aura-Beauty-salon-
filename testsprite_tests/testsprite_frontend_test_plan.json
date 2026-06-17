@@ -1,0 +1,448 @@
+[
+  {
+    "id": "TC001",
+    "title": "Submit a reservation request successfully",
+    "description": "This verifies a visitor can complete the booking form with valid details and see a successful reservation confirmation.",
+    "category": "Booking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /booking"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the booking contact name field with a valid name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the booking phone field with a valid phone number"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the booking email field with a valid email address"
+      },
+      {
+        "type": "action",
+        "description": "Select a service for the booking"
+      },
+      {
+        "type": "action",
+        "description": "Select a stylist for the booking"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid date into the date field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid time"
+      },
+      {
+        "type": "action",
+        "description": "Submit the booking form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a booking success confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Browse main pages from desktop navigation",
+    "description": "This verifies a visitor can use the desktop navigation to reach the main public pages and each destination loads successfully.",
+    "category": "Navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link for the services page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the services page is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link for the about page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the about page is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link for the gallery page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the gallery page is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link for the contact page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the contact page is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Submit a reservation request with valid details",
+    "description": "A visitor can complete the booking form with valid details and see a successful reservation confirmation.",
+    "category": "Request Reservation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /booking"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the name field with a valid full name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the phone field with a valid phone number"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with a valid email address"
+      },
+      {
+        "type": "action",
+        "description": "Select a service from the service dropdown"
+      },
+      {
+        "type": "action",
+        "description": "Select a stylist from the stylist dropdown"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid date and time"
+      },
+      {
+        "type": "action",
+        "description": "Submit the reservation request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the booking form remains available for further use"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Submit a contact inquiry successfully",
+    "description": "This verifies a visitor can complete the contact form and receive a successful inquiry confirmation.",
+    "category": "Contact",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /contact"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the contact name field with a valid name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the contact phone field with a valid phone number"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the contact email field with a valid email address"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the subject field with a valid subject"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the message field with a valid message"
+      },
+      {
+        "type": "action",
+        "description": "Submit the contact form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a contact success confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Reach pages from the mobile menu",
+    "description": "This verifies a mobile visitor can open the hamburger menu and navigate to a public page successfully.",
+    "category": "Navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open the mobile menu"
+      },
+      {
+        "type": "action",
+        "description": "Click the menu link for the services page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the services page is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Open WhatsApp contact access from a public page",
+    "description": "This verifies the floating WhatsApp shortcut is available from a public page and opens WhatsApp contact access.",
+    "category": "Navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Select the floating WhatsApp contact shortcut"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify WhatsApp contact access opens"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Submit a contact inquiry with valid details",
+    "description": "A visitor can complete the contact form with valid details and see a successful inquiry confirmation.",
+    "category": "Send Inquiry",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /contact"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the full name field with a valid full name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with a valid email address"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the subject field with a valid subject"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the message field with a valid message"
+      },
+      {
+        "type": "action",
+        "description": "Submit the inquiry"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the contact form remains available for further use"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Show booking validation when required details are missing",
+    "description": "A visitor who submits the booking form without completing required details sees validation feedback instead of a successful reservation.",
+    "category": "Request Reservation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /booking"
+      },
+      {
+        "type": "action",
+        "description": "Submit the reservation request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation feedback is visible on the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no success confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Start booking from a service card",
+    "description": "This verifies a user can choose a service from the services list and be taken to booking with that service prepared.",
+    "category": "Service Viewing",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /services"
+      },
+      {
+        "type": "action",
+        "description": "Choose a specific service card"
+      },
+      {
+        "type": "action",
+        "description": "Select the booking option for the chosen service"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the booking page is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected service is ready on the booking form"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Filter services by category",
+    "description": "This verifies a prospective client can narrow the service list by category and see the results update accordingly.",
+    "category": "Service Viewing",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /services"
+      },
+      {
+        "type": "action",
+        "description": "Choose a service category filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the service list updates to match the selected category"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Open and close a gallery image lightbox",
+    "description": "This verifies a visitor can open a portfolio image in fullscreen and close the lightbox to return to browsing.",
+    "category": "Gallery Lightbox",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /gallery"
+      },
+      {
+        "type": "action",
+        "description": "Open a portfolio image"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the fullscreen lightbox is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Close the lightbox"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the gallery browsing view is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Use footer links to reach a public page on mobile",
+    "description": "This verifies a mobile visitor can use footer navigation to move to another public page successfully.",
+    "category": "Navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the footer"
+      },
+      {
+        "type": "action",
+        "description": "Click the footer link for the about page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the about page is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Show contact validation for incomplete inquiry details",
+    "description": "This verifies the contact form displays validation feedback when required fields are left empty.",
+    "category": "Contact",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /contact"
+      },
+      {
+        "type": "action",
+        "description": "Submit the contact form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify contact validation errors are visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC014",
+    "title": "Close the lightbox by clicking the backdrop",
+    "description": "This verifies a gallery visitor can dismiss the fullscreen image overlay by clicking outside the image.",
+    "category": "Gallery Lightbox",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /gallery"
+      },
+      {
+        "type": "action",
+        "description": "Open a portfolio image"
+      },
+      {
+        "type": "action",
+        "description": "Click outside the image to dismiss the lightbox"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the gallery browsing view is displayed"
+      }
+    ],
+    "priority": "Low"
+  }
+]
