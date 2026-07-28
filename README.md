@@ -2,6 +2,8 @@
 
 A luxury, high-end, responsive beauty salon website built with React 19, TypeScript, Vite, and Tailwind CSS.
 
+🌐 **Live Demo:** [https://aurabeauty-salon.netlify.app/](https://aurabeauty-salon.netlify.app/)
+
 ![Aura Beauty Salon Preview](public/images/hero_background.png)
 
 ## ✨ Features & Enhancements
