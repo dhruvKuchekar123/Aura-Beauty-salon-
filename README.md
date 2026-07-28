@@ -1,61 +1,77 @@
-# Aura Beauty Salon
+# Aura Beauty Salon 
 
-A modern, responsive beauty salon website built with React and Vite.
+A luxury, high-end, responsive beauty salon website built with React 19, TypeScript, Vite, and Tailwind CSS.
 
-## Features
+![Aura Beauty Salon Preview](public/images/hero_background.png)
 
-- **Responsive Design:** Beautiful on all devices, powered by Tailwind CSS.
-- **Smooth Animations:** Integrated with Framer Motion for sleek transitions and micro-interactions.
-- **Routing:** Client-side routing managed by React Router DOM.
-- **Form Handling:** Robust form management using React Hook Form and Zod.
-- **Icons:** Beautiful iconography using Lucide React.
+## ✨ Features & Enhancements
 
-## Tech Stack
+- **✨ Luxury Aesthetic & Design System:** Curated color palette featuring warm neutrals (`#FAF7F0`), rich gold accents (`#C9A227`), and dark charcoal tones (`#2B2B2B`) paired with Google Fonts (`Cormorant Garamond` & `Plus Jakarta Sans`).
+- **🖼️ Masterpiece Gallery with Interactive Filtering:**
+  - **Category Tabs:** Filter by *All*, *Hair*, *Bridal*, *Spa*, *Nails*, or *Interior* with live item counters.
+  - **Uniform Responsive Grid:** Neatly arranged 4-column responsive grid with standardized aspect ratio cards.
+  - **Hover Effects & Lightbox:** Smooth hover zoom, title cards, category badges, and a full-screen interactive lightbox viewer.
+- **🌟 Home Page Hero Background:** High-resolution luxury salon interior background with soft ambient lighting and zero text/watermark artifacts.
+- **📅 Interactive Booking System:** Multi-step service selection, appointment scheduling form with validation, and client dashboard.
+- **⚡ Deploy Ready:** Configured for one-click deployment on **Netlify** (`_redirects`) and **Vercel** (`vercel.json`) with SPA route rewrite rules.
 
-- **Framework:** React 19 + Vite
-- **Styling:** Tailwind CSS
+## 🛠️ Tech Stack
+
+- **Core:** React 19, TypeScript, Vite
+- **Styling:** Tailwind CSS, PostCSS, Custom Design Tokens
 - **Animations:** Framer Motion
-- **Icons:** Lucide React
-- **Forms:** React Hook Form & Zod
-- **Routing:** React Router DOM
+- **Icons:** Google Material Symbols & Lucide React
+- **Form Validation:** React Hook Form & Zod
+- **Routing:** React Router DOM v7
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js (v18 or higher recommended)
+- [Node.js](https://nodejs.org/) (v18 or higher)
 - npm or yarn
 
 ### Installation
 
-1. Clone the repository:
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/dhruvKuchekar123/Aura-Beauty-salon-.git
    ```
 
-2. Navigate into the project directory:
+2. **Navigate into the project directory:**
    ```bash
-   cd "salon website"
+   cd Aura-Beauty-salon-
    ```
 
-3. Install the dependencies:
+3. **Install dependencies:**
    ```bash
    npm install
    ```
 
 ### Running Locally
 
-To start the development server, run:
+Start the Vite development server:
 ```bash
 npm run dev
 ```
-
-The application will be available at `http://localhost:5173`.
+Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ### Building for Production
 
-To build the project for production, run:
+Build the optimized production bundle:
 ```bash
 npm run build
 ```
-The optimized production build will be output to the `dist` folder.
+The output will be saved in the `dist` folder.
+
+## 🌐 Deploying
+
+### Option A: Netlify (Recommended)
+1. Run `npm run build`.
+2. Drag and drop the `dist` folder to [app.netlify.com/drop](https://app.netlify.com/drop) or run `npx netlify-cli deploy --prod --dir=dist`.
+
+### Option B: Vercel
+Run `npx vercel` in the project root and follow the prompts.
+
+---
+Developed for **Aura Beauty Salon**.

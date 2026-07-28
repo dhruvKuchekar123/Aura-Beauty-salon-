@@ -23,7 +23,7 @@ const Home: React.FC = () => {
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center pt-20">
         <div className="absolute inset-0 z-0">
-          <img className="w-full h-full object-cover" src="/images/Salon Hero Banner.png" alt="Aura Beauty Salon Hero" />
+          <img className="w-full h-full object-cover" src="/images/hero_background.png" alt="Aura Beauty Salon Hero" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#2B2B2B]/60 via-[#2B2B2B]/40 to-[#FAF7F0]"></div>
         </div>
         <motion.div 
